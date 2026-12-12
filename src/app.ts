@@ -8,6 +8,8 @@ import {
 import { coinsRouter } from './modules/coins/coins.routes.js'
 import { healthRouter } from './modules/health/health.routes.js'
 import { marketRouter } from './modules/market/market.routes.js'
+import { authRouter } from './modules/auth/auth.routes.js'
+import { commentsRouter } from './modules/comments/comments.routes.js'
 
 export function createApp() {
   const app = express()
@@ -18,6 +20,8 @@ export function createApp() {
   app.use(healthRouter)
   app.use('/api/coins', coinsRouter)
   app.use('/api/market', marketRouter)
+  app.use('/api/auth', authRouter)
+  app.use('/api/comments', commentsRouter)
 
   // Order matters: these two must come last
   app.use(notFoundHandler)

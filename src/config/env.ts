@@ -20,6 +20,31 @@ const schema = z.object({
   PUSH_INTERVAL_MS: z.coerce.number().int().positive().default(1000),
   // Freshness window for candle cache; stale data may still be served longer
   CANDLE_TTL_MS: z.coerce.number().int().positive().default(300_000),
+  MONGODB_URI: z.string().default('mongodb://127.0.0.1:27017/crypto'),
+  ADMIN_EMAIL: z
+    .email()
+    .default(
+      process.env.NODE_ENV === 'test'
+        ? 'test@example.com'
+        : 'admin@example.com',
+    ),
+  ADMIN_PASSWORD_HASH: z
+    .string()
+    .min(1)
+    .default(
+      process.env.NODE_ENV === 'test'
+        ? '$2b$12$olZ/81nddwmYRKjfekBr3eTqYlvCuhjskAlOKoBCiD2HP2/FdsFnK' // 'test123'
+        : '',
+    ),
+  JWT_SECRET: z
+    .string()
+    .min(32)
+    .default(
+      process.env.NODE_ENV === 'test'
+        ? 'test-jwt-secret-at-least-32-chars-long'
+        : '',
+    ),
+  JWT_EXPIRES_IN: z.string().default('8h'),
 })
 
 const checked = schema.superRefine((cfg, ctx) => {

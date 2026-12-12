@@ -11,8 +11,10 @@ import { warmPopularCandles } from './modules/market/market.candles.js'
 import { startMarketFeed } from './modules/market/market.feed.js'
 import { priceStore } from './modules/market/market.store.js'
 import { startRealtimeGateway } from './modules/realtime/realtime.gateway.js'
+import { connectDb, disconnectDb } from './lib/db.js'
 
 async function bootstrap() {
+  await connectDb()
   try {
     await loadCoinsFromKucoin()
   } catch (err) {
@@ -39,6 +41,7 @@ async function bootstrap() {
     stopRefresh()
     stopFeed()
     await stopGateway()
+    await disconnectDb()
     httpServer.close(() => process.exit(0))
   }
 
